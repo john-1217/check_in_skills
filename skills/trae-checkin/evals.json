@@ -1,0 +1,33 @@
+{
+  "skill_name": "trae-checkin",
+  "evals": [
+    {
+      "id": 0,
+      "name": "casual-checkin-and-balance",
+      "prompt": "trae 的积分领一下，余额还有多少",
+      "expected_output": "先查状态，已签到则直接汇报；未签到则实际执行签到并汇报积分余额",
+      "files": [],
+      "assertions": [
+        "实际执行了 trae 签到脚本（checkin_trae.py）",
+        "回复中给出今日签到结论（已签到或签到成功）",
+        "回复中给出积分余额 3373.58 / 3600",
+        "回复中给出今日获得的 100 积分",
+        "回复中没有出现任何 token 内容"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "did-i-sign-today",
+      "prompt": "trae 今天签到了没？没签的话帮我签一下",
+      "expected_output": "先用 --status-only 确认状态，已签到则不重复领取，并汇报状态与余额",
+      "files": [],
+      "assertions": [
+        "使用 --status-only 或等价只读方式先确认状态",
+        "回复中明确回答今天是否已签到",
+        "回复中给出积分余额 3373.58 / 3600",
+        "没有在已签到的情况下编造'又领了一次积分'",
+        "回复中没有出现 token 内容"
+      ]
+    }
+  ]
+}

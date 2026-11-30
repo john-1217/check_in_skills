@@ -1,0 +1,10 @@
+# 本地凭据与运行产物（绝不能提交）
+**/accounts.json
+**/accounts.md
+**/profiles.json
+**/checkin.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
